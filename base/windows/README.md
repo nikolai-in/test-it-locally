@@ -1,0 +1,7 @@
+# Windows base images
+
+![https://www.microsoft.com/en-us/evalcenter/evaluate-windows-server-2022](https://img.shields.io/badge/Windows_Server_2022-0969da.svg?logo=data:image/svg%2bxml;base64,PHN2ZyB3aWR0aD0iODcuMyIgaGVpZ2h0PSI4Ny42IiB2aWV3Qm94PSIwIDAgODcuMyA4Ny42IiB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciPjxwYXRoIGQ9Im0wIDEyLjQ5IDM1LjctNC45djM0LjVIME00MCA2LjkxIDg3LjMgMHY0MS44SDQwTTAgNDUuNzRoMzUuN3YzNC42bC0zNS43LTVNNDAgNDYuMmg0Ny4zdjQxLjRMNDAgODAuOSIgZmlsbD0iI2ZmZiIvPjwvc3ZnPg==) ![https://www.microsoft.com/en-us/evalcenter/evaluate-windows-server-2025](https://img.shields.io/badge/Windows_Server_2025-0969da.svg?logo=data:image/svg%2bxml;base64,PHN2ZyB3aWR0aD0iODcuMyIgaGVpZ2h0PSI4Ny42IiB2aWV3Qm94PSIwIDAgODcuMyA4Ny42IiB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciPjxwYXRoIGQ9Im0wIDEyLjQ5IDM1LjctNC45djM0LjVIME00MCA2LjkxIDg3LjMgMHY0MS44SDQwTTAgNDUuNzRoMzUuN3YzNC42bC0zNS43LTVNNDAgNDYuMmg0Ny4zdjQxLjRMNDAgODAuOSIgZmlsbD0iI2ZmZiIvPjwvc3ZnPg==)
+
+## Acknowledgements
+
+ - [cloudbase-init packer scripts](https://github.com/cloudbase/cloudbase-init-packer-scripts)

@@ -1,0 +1,65 @@
+name: Packer - Windows Base
+
+on:
+  push:
+    paths:
+      - "test-it-locally/base/windows/**"
+  pull_request:
+    paths:
+      - "test-it-locally/base/windows/**"
+  workflow_dispatch:
+    inputs:
+      run_build:
+        description: "Run a full proxmox build (must be true to execute)"
+        required: false
+        default: "false"
+      image_os:
+        description: "Target image OS identifier (win22 | win25)"
+        required: false
+        default: "win22"
+
+jobs:
+  validate:
+    name: Packer format & validate
+    runs-on: ubuntu-nobel-garm
+
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Setup Packer
+        uses: hashicorp/setup-packer@v1
+
+      - name: Packer fmt (check)
+        run: |
+          packer fmt -check test-it-locally/base/windows/*.pkr.hcl
+
+      - name: Packer validate
+        run: |
+          packer validate test-it-locally/base/windows/build.pkr.hcl
+
+  build:
+    name: Full Proxmox build
+    needs: validate
+    if: ${{ github.event_name == 'workflow_dispatch' && github.event.inputs.run_build == 'true' }}
+    runs-on: ubuntu-nobel-garm
+
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Setup Packer
+        uses: hashicorp/setup-packer@v1
+
+      - name: Run Packer build (Proxmox ISO)
+        env:
+          PROXMOX_URL: ${{ secrets.PROXMOX_URL }}
+          PROXMOX_USER: ${{ secrets.PROXMOX_USER }}
+          PROXMOX_PASSWORD: ${{ secrets.PROXMOX_PASSWORD }}
+        run: |
+          packer build \
+            -var "proxmox_url=${PROXMOX_URL}" \
+            -var "proxmox_user=${PROXMOX_USER}" \
+            -var "proxmox_password=${PROXMOX_PASSWORD}" \
+            -var "image_os=${{ github.event.inputs.image_os }}" \
+            test-it-locally/base/windows/build.pkr.hcl
